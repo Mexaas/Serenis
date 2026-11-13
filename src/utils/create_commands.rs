@@ -7,6 +7,9 @@ pub async fn run(ctx: &Context) {
         CreateCommand::new("помощь")
             .description("Выводит все команды бота"),
 
+        CreateCommand::new("создать_верификацию")
+            .description("Выводит все команды бота"),
+
         CreateCommand::new("новый_текст")
             .description("Создание текста от имени бота")
             .default_member_permissions(

@@ -11,6 +11,7 @@ use crate::user_commands;
 use crate::admin_commands;
 use crate::modules;
 use crate::utils;
+use crate::handlers;
 
 pub struct Handler;
 
@@ -22,8 +23,14 @@ impl EventHandler for Handler {
         println!("Bot is ready => {}", ready.user.name);
     }
     async fn interaction_create(&self, ctx: Context, body: Interaction) {
-        if let Interaction::Command(command) = body {
+        if let Interaction::Component(component) = &body {
+            if let Err(why) = handlers::buttons::ButtonRouter::handle(&ctx, &component).await {
+                println!("component interaction: ButtonRouter error => {why:?}");
+            }
+        }
+        if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
+                "создать_верификацию" => admin_commands::set_verify::run(&ctx, &command).await,
                 "помощь" => user_commands::help::run(&ctx, &command).await,
                 "новый_текст" => admin_commands::add_text::run(&ctx, &command).await,
                 "мут" => admin_commands::mute::run(&ctx, &command).await,

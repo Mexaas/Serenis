@@ -3,6 +3,8 @@ mod admin_commands;
 mod modules;
 mod handler;
 mod utils;
+mod handlers;
+mod buttons;
 use std::env;
 
 use serenity::prelude::*;

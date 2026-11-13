@@ -2,7 +2,7 @@ use serenity::all::{Member, Context, RoleId, CreateMessage, ChannelId};
 use std::time::Duration;
 
 pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> {
-    let role_id = RoleId::new(1567112483112747028);
+    let role_id = RoleId::new(1546072910664306798);
 
     if let Err(why) = member.add_role(&ctx.http, role_id).await {
         println!("Backend modules::user_join.rs::run error => {why:?}");

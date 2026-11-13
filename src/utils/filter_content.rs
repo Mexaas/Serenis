@@ -29,3 +29,17 @@ pub async fn run(message: &Message) -> Vec<String> {
         .collect();
     filtered_content
 }
+
+//let filtered_general: Vec<String> = utils::filter_general::run(&message).await;
+//let filtered_content: Vec<String> = utils::filter_content::run(&message).await;
+
+//if filtered_content.iter().any(|word| word.contains("*")) {
+//    if let Err(why) = modules::chat_mod::run(&ctx, &message, &filtered_content).await {
+//        println!("modules::chat_mod::run error => {why:?}");
+//    }
+//}
+//if filtered_general.first().is_some() {
+//    if let Err(why) = modules::rules_hint::run(&ctx, &message).await {
+//        println!("modules::rules_hint::run error => {why:?}");
+//    }
+//}

@@ -3,12 +3,12 @@ use serenity::all::{CreateInteractionResponse, CreateInteractionResponseMessage,
 use serenity::prelude::*;
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
-    let role_id = RoleId::new(1569039341466951911);
+    let role_id = RoleId::new(1570797198872940678);
     let builder = CreateInteractionResponseMessage::new()
         .content(
 format!(r#"
 # :map: Помощь от <@&{}>
-` /правила ` - выводит актуальные правила сервера
+На данный момент, команд нет...
 "#, role_id)
         )
         .ephemeral(true);

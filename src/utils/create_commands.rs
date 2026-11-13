@@ -1,14 +1,11 @@
 use serenity::all::{CreateCommand, Context, CreateCommandOption, CommandOptionType, Permissions, GuildId};
 
 pub async fn run(ctx: &Context) {
-    let guild_id: GuildId = GuildId::new(1464611538991321162);
+    let guild_id: GuildId = GuildId::new(1545466649845694536);
 
     let slash_commands: Vec<CreateCommand> = vec![
         CreateCommand::new("помощь")
             .description("Выводит все команды бота"),
-
-        CreateCommand::new("правила")
-            .description("Выводит актуальные правила"),
 
         CreateCommand::new("новый_текст")
             .description("Создание текста от имени бота")

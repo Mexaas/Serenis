@@ -2,7 +2,6 @@ use serenity::async_trait;
 use serenity::all::{
     Ready,
     Member, 
-    Message, 
     VoiceState,
     Interaction,
 };
@@ -25,7 +24,6 @@ impl EventHandler for Handler {
     async fn interaction_create(&self, ctx: Context, body: Interaction) {
         if let Interaction::Command(command) = body {
             let result = match command.data.name.as_str() {
-                "правила" => user_commands::rules::run(&ctx, &command).await,
                 "помощь" => user_commands::help::run(&ctx, &command).await,
                 "новый_текст" => admin_commands::add_text::run(&ctx, &command).await,
                 "мут" => admin_commands::mute::run(&ctx, &command).await,
@@ -48,24 +46,6 @@ impl EventHandler for Handler {
     async fn voice_state_update(&self, ctx: Context, old: Option<VoiceState>, new: VoiceState) {
         if let Err(why) = modules::create_voice::run(&ctx, &new, old.as_ref()).await {
             println!("modules::create_voice::run error => {why:?}");
-        }
-    }
-    async fn message(&self, ctx: Context, message: Message) {
-        if message.author.bot {
-            return;
-        }
-        let filtered_general: Vec<String> = utils::filter_general::run(&message).await;
-        let filtered_content: Vec<String> = utils::filter_content::run(&message).await;
-
-        if filtered_content.iter().any(|word| word.contains("*")) {
-            if let Err(why) = modules::chat_mod::run(&ctx, &message, &filtered_content).await {
-                println!("modules::chat_mod::run error => {why:?}");
-            }
-        }
-        if filtered_general.first().is_some() {
-            if let Err(why) = modules::rules_hint::run(&ctx, &message).await {
-                println!("modules::rules_hint::run error => {why:?}");
-            }
         }
     }
 }

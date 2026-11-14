@@ -1,5 +1,8 @@
 use serenity::model::application::{CommandInteraction, CommandDataOptionValue};
 use serenity::builder::{CreateMessage, CreateInteractionResponse, CreateInteractionResponseMessage};
+use serenity::all::{
+    CreateAllowedMentions
+};
 use serenity::prelude::*;
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
@@ -14,6 +17,10 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
     }
     let ephemeral_builder = CreateInteractionResponseMessage::new()
         .content("# :inbox_tray: Успех!\nТекст ` успешно ` создан")
+        .allowed_mentions(
+            CreateAllowedMentions::new()
+                .empty_roles()
+        )
         .ephemeral(true);
     command.create_response(&ctx.http, CreateInteractionResponse::Message(ephemeral_builder)).await?;
 

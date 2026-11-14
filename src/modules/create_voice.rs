@@ -21,6 +21,10 @@ pub async fn run(ctx: &Context, new: &VoiceState, old: Option<&VoiceState>) -> R
     let create_channel_category_id = ChannelId::new(CREATE_CHANNEL_CATEGORY_ID);
 
     if let Some(old_state) = old {
+        let is_ignore = new.channel_id == old_state.channel_id;
+        if is_ignore {
+            return Ok(());
+        }
         if let Some(guild_id) = old_state.guild_id {
             if let Some(old_channel_id) = old_state.channel_id {
                 if NOT_TARGET_CHANNELS.contains(&old_channel_id) {
@@ -46,7 +50,11 @@ pub async fn run(ctx: &Context, new: &VoiceState, old: Option<&VoiceState>) -> R
             if new_channel_id == create_channel_id {
                 if let Some(ref member) = new.member {
                     let permissions = vec![PermissionOverwrite {
-                        allow: Permissions::MANAGE_CHANNELS,
+                        allow: Permissions::MANAGE_CHANNELS
+                            | Permissions::SET_VOICE_CHANNEL_STATUS
+                            | Permissions::MOVE_MEMBERS
+                            | Permissions::MUTE_MEMBERS
+                            | Permissions::DEAFEN_MEMBERS,
                         deny: Permissions::empty(),
                         kind: PermissionOverwriteType::Member(new.user_id)
                     }];

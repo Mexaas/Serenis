@@ -5,7 +5,10 @@ pub async fn run(ctx: &Context) {
 
     let slash_commands: Vec<CreateCommand> = vec![
         CreateCommand::new("помощь")
-            .description("Выводит все команды бота"),
+            .description("Выводит все команды бота")
+            .default_member_permissions(
+                Permissions::ADMINISTRATOR
+            ),
 
         CreateCommand::new("создать_верификацию")
             .description("Выводит все команды бота"),

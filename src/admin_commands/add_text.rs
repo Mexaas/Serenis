@@ -17,15 +17,16 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
     }
     let ephemeral_builder = CreateInteractionResponseMessage::new()
         .content("# :inbox_tray: Успех!\nТекст ` успешно ` создан")
-        .allowed_mentions(
-            CreateAllowedMentions::new()
-                .empty_roles()
-        )
         .ephemeral(true);
     command.create_response(&ctx.http, CreateInteractionResponse::Message(ephemeral_builder)).await?;
 
     let main_builder = CreateMessage::new()
-        .content(format!("{}", text));
+        .content(format!("{}", text))
+        .allowed_mentions(
+            CreateAllowedMentions::new()
+                .all_roles(false)
+                .everyone(true)
+        );
     if let Err(why) = command.channel_id.send_message(&ctx.http, main_builder).await {
         println!("Backend modules::add_text::run send_message error => {why:?}");
 

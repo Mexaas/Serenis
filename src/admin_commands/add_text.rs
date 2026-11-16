@@ -29,8 +29,6 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         );
     if let Err(why) = command.channel_id.send_message(&ctx.http, main_builder).await {
         println!("Backend modules::add_text::run send_message error => {why:?}");
-
-        return Err(why);
     }
     Ok(())
 }

@@ -5,7 +5,6 @@ mod handler;
 mod utils;
 mod handlers;
 mod buttons;
-mod select_menus;
 use std::env;
 
 use serenity::prelude::*;

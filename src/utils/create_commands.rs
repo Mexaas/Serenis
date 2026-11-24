@@ -7,27 +7,10 @@ pub async fn run(ctx: &Context) {
         CreateCommand::new("помощь")
             .description("Выводит все команды бота"),
 
-        CreateCommand::new("настройки")
-            .description("Применяет настройки для пользователя"),
-
         CreateCommand::new("создать_верификацию")
             .description("Создаёт роутер верификаций")
             .default_member_permissions(
                 Permissions::ADMINISTRATOR
-            ),
-
-        CreateCommand::new("бот_оффлайн")
-            .description("Информирует, что бот временно не работает")
-            .default_member_permissions(
-                Permissions::ADMINISTRATOR
-            )
-            .add_option(
-                CreateCommandOption::new(
-                    CommandOptionType::String, "timestamp", "timestamp now"
-                )
-                .name_localized("ru", "дд_мм_гггг")
-                .description_localized("ru", "Дата, за которую воспроизводятся технические работы")
-                .required(true)
             ),
 
         CreateCommand::new("новый_текст")

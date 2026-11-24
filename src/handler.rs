@@ -27,15 +27,9 @@ impl EventHandler for Handler {
             if let Err(why) = handlers::buttons::ButtonRouter::handle(&ctx, &component).await {
                 println!("component interaction: ButtonRouter error => {why:?}");
             }
-
-            if let Err(why) = handlers::selects::SelectRouter::handle(&ctx, &component).await {
-                println!("component interaction: ButtonRouter error => {why:?}");
-            }
         }
         if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
-                "бот_оффлайн" => admin_commands::offline::run(&ctx, &command).await,
-                "настройки" => user_commands::user_settings::run(&ctx, &command).await,
                 "создать_верификацию" => admin_commands::set_verify::run(&ctx, &command).await,
                 "помощь" => user_commands::help::run(&ctx, &command).await,
                 "новый_текст" => admin_commands::add_text::run(&ctx, &command).await,

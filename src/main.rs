@@ -12,7 +12,7 @@ use handler::Handler;
 
 #[tokio::main]
 async fn main() {
-    let token = env::var("DISCORD_SERENIS").expect("Token not found");
+    let token = env::var("DISCORD_TOKEN").expect("Token not found");
     let intents = GatewayIntents::GUILD_MESSAGES
         | GatewayIntents::DIRECT_MESSAGES
         | GatewayIntents::MESSAGE_CONTENT

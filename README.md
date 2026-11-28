@@ -1,5 +1,5 @@
 # 🔎 Serenis
-> Private, multifunctional bot for server management
+Private, multifunctional bot for server management built on serenis framework 
 
 ## 🚀 Deploy
 Clone bot repository

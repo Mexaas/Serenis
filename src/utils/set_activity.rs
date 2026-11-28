@@ -1,4 +1,8 @@
-use serenity::all::{Context, OnlineStatus, ActivityData};
+use serenity::all::{
+    Context, 
+    OnlineStatus, 
+    ActivityData
+};
 
 pub fn run(ctx: &Context) {
     let activity = ActivityData::custom("🦀 слушает /помощь");

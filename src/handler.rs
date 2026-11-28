@@ -3,7 +3,7 @@ use serenity::all::{
     Ready,
     Member, 
     VoiceState,
-    Interaction,
+    Interaction
 };
 use serenity::prelude::*;
 
